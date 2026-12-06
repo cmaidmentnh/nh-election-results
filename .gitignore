@@ -5,3 +5,41 @@ nh_elections.db
 # Intake service secrets and stored attachments
 intake.env
 data/intake_attachments/
+
+# --- Secrets and data: never commit (added 2026-12-06) ---
+.env
+.env.*
+!.env.example
+*.bak*
+*.pem
+*.key
+*.p8
+*credentials*.json
+*service-account*.json
+*token*.json
+*.pickle
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite*
+*.dump
+*.csv
+instance/
+venv/
+.venv/
+node_modules/
+__pycache__/
+logs/
+*.log
+
+# Server-side data, backups and state (2026-12-06)
+backups/
+intake_attachments/
+intake.env.*
+.clerk_followup_sent
+*.db.pre-*
+data/*.tsv
+data/mbox2/
+data/sos/
+data/*.db*
