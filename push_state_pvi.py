@@ -16,9 +16,9 @@ import psycopg2
 
 import analysis
 
-DSN = os.environ.get(
-    "RECRUITMENT_DSN",
-    "host=127.0.0.1 dbname=candidate_recruitment user=postgres password=postgres123")
+DSN = os.environ.get("RECRUITMENT_DSN")
+if not DSN:
+    sys.exit("Set RECRUITMENT_DSN (libpq connection string for candidate_recruitment).")
 
 TIER = {'SAFE GOP': 1, 'LIKELY GOP': 2, 'LEAN GOP': 3, 'SWING': 4,
         'LEAN DEM': 5, 'LIKELY DEM': 6, 'SAFE DEM': 7}
